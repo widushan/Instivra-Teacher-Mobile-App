@@ -122,6 +122,22 @@ class AuthService {
     }
   }
 
+  /// Updates the authenticated teacher's password via PUT /api/v1/auth/password.
+  Future<void> changePassword({
+    required String currentPassword,
+    required String newPassword,
+    required String confirmPassword,
+  }) async {
+    await api.put(
+      ApiConfig.changePassword,
+      body: {
+        'current_password': currentPassword,
+        'password': newPassword,
+        'password_confirmation': confirmPassword,
+      },
+    );
+  }
+
   /// Revokes current Sanctum token via POST /api/v1/auth/logout.
   Future<void> logout() async {
     try {

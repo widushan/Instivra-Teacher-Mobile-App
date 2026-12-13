@@ -13,11 +13,15 @@ class TeacherApiService {
 
   TeacherApiService(this._api);
 
-  Future<Map<String, dynamic>> getDashboard({String? billingMonth}) async {
+  Future<Map<String, dynamic>> getDashboard({
+    String? billingMonth,
+    int? year,
+  }) async {
     final res = await _api.get(
       ApiConfig.teacherDashboard,
       query: {
         'billing_month': ?billingMonth,
+        'year': ?year,
       },
     );
     return (res['data'] as Map<String, dynamic>?) ?? <String, dynamic>{};
@@ -37,37 +41,52 @@ class TeacherApiService {
     return (res['data'] as Map<String, dynamic>?) ?? <String, dynamic>{};
   }
 
-  Future<List<dynamic>> getClasses({String? billingMonth}) async {
+  /// Returns `{ billing_month, classes: [...] }` from GET /api/v1/teacher/classes.
+  Future<Map<String, dynamic>> getClasses({String? billingMonth}) async {
     final res = await _api.get(
       ApiConfig.teacherClasses,
       query: {
         'billing_month': ?billingMonth,
       },
     );
-    return (res['data'] as List<dynamic>?) ?? <dynamic>[];
+    final data = res['data'];
+    if (data is Map<String, dynamic>) {
+      return data;
+    }
+    if (data is List<dynamic>) {
+      return {'billing_month': billingMonth, 'classes': data};
+    }
+    return {'billing_month': billingMonth, 'classes': <dynamic>[]};
   }
 
   Future<Map<String, dynamic>> getClassDetail(
     int classId, {
     String? billingMonth,
     String? status,
+    String? search,
   }) async {
+    final trimmed = search?.trim();
     final res = await _api.get(
       ApiConfig.teacherClassDetail(classId),
       query: {
         'billing_month': ?billingMonth,
         'status': ?status,
+        if (trimmed != null && trimmed.isNotEmpty) 'search': trimmed,
       },
     );
     return (res['data'] as Map<String, dynamic>?) ?? <String, dynamic>{};
   }
 
-  Future<List<dynamic>> getStudents({String? search}) async {
+  Future<List<dynamic>> getStudents({
+    String? search,
+    int? schoolClassId,
+  }) async {
     final trimmed = search?.trim();
     final res = await _api.get(
       ApiConfig.teacherStudents,
       query: {
         if (trimmed != null && trimmed.isNotEmpty) 'search': trimmed,
+        'school_class_id': ?schoolClassId,
       },
     );
     return (res['data'] as List<dynamic>?) ?? <dynamic>[];

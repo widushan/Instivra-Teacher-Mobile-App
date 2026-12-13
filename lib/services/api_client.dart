@@ -76,7 +76,7 @@ class ApiClient {
               overrideToken: overrideToken,
             ),
           )
-          .timeout(const Duration(seconds: 30));
+          .timeout(const Duration(seconds: 55));
       return _decodeResponse(response);
     } on TimeoutException {
       throw const ApiException(
@@ -107,7 +107,7 @@ class ApiClient {
             ),
             body: body != null ? jsonEncode(body) : null,
           )
-          .timeout(const Duration(seconds: 30));
+          .timeout(const Duration(seconds: 55));
       return _decodeResponse(response);
     } on TimeoutException {
       throw const ApiException(
@@ -134,7 +134,7 @@ class ApiClient {
             headers: await _buildHeaders(includeAuth: auth),
             body: body != null ? jsonEncode(body) : null,
           )
-          .timeout(const Duration(seconds: 30));
+          .timeout(const Duration(seconds: 55));
       return _decodeResponse(response);
     } on TimeoutException {
       throw const ApiException('Request timed out. Please try again.');
