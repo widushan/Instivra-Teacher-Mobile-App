@@ -1,11 +1,11 @@
 {
-    "name": "instivra_teacher_mobile_app",
-    "short_name": "instivra_teacher_mobile_app",
+    "name": "Instivra - Teacher",
+    "short_name": "Instivra Teacher",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#F1FAF6",
+    "theme_color": "#1FBF84",
+    "description": "Instivra Teacher Mobile App — Manage your classes, students, and monthly fee earnings.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
